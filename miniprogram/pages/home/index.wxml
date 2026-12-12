@@ -1,0 +1,30 @@
+<view class="screen">
+  <view class="hero home-hero">
+    <view class="intro">
+      <view class="title">一起开个奖</view>
+      <view class="subtitle">送份小惊喜，和群友分享好运</view>
+      <button class="primary start" hover-class="pressed" bindtap="start">＋ 发起抽奖</button>
+    </view>
+    <image class="hero-art" src="/assets/hero.png" mode="aspectFit" />
+  </view>
+
+  <view class="card">
+    <view class="heading">最近活动</view>
+    <view wx:if="{{!recent.length}}" class="empty">还没有活动，发起第一场抽奖吧</view>
+    <button wx:for="{{recent}}" wx:key="id" class="row history-entry" hover-class="pressed" data-id="{{item.id}}" bindtap="open">
+      <image class="thumb" src="/assets/{{item.cover}}.png" />
+      <view class="grow">
+        <view class="strong clamp">{{item.title}}</view>
+        <view class="small muted">{{item.date}} 创建 · {{item.isOwner ? '我发起的' : '我参与的'}}</view>
+      </view>
+      <view class="arrow"></view>
+    </button>
+  </view>
+
+  <view class="card">
+    <view class="heading">怎么玩</view>
+    <view class="step"><text class="ordinal">1</text><view class="grow"><view class="strong">添加奖品</view><view class="muted small">每项可选随机抽取或指定赠送，发布后锁定。</view></view></view>
+    <view class="step"><text class="ordinal">2</text><view class="grow"><view class="strong">发到微信群</view><view class="muted small">群友报名后，你可以为指定奖选择收礼人。</view></view></view>
+    <view class="step"><text class="ordinal">3</text><view class="grow"><view class="strong">公布结果</view><view class="muted small">发起人手动开奖，每人最多一份，结果不可更改。</view></view></view>
+  </view>
+</view>

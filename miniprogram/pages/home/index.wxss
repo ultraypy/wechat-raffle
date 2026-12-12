@@ -1,0 +1,8 @@
+.home-hero {min-height: 400rpx;}
+.home-hero .hero-art {width: 318rpx; height: 288rpx; right: -10rpx;}
+.start {margin: 36rpx 0 0; width: 268rpx; height: 86rpx;}
+.history-entry {width: 100%; padding: 26rpx 0; text-align: left; border-bottom: 1rpx solid #f4ede6;}
+.history-entry:last-child {padding-bottom: 0; border: 0;}
+.history-entry .small, .step .small {margin-top: 6rpx;}
+.step {display: flex; align-items: flex-start; margin-top: 30rpx;}
+.ordinal {display: flex; align-items: center; justify-content: center; width: 42rpx; height: 42rpx; margin-right: 20rpx; background: #fff0df; color: #cf4f24; font-weight: 700; border-radius: 50%; font-size: 24rpx;}

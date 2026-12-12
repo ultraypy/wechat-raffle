@@ -1,0 +1,103 @@
+<view class="screen padded">
+  <view wx:if="{{!info}}" class="empty">
+    <view>{{error || '正在打开活动…'}}</view>
+    <button wx:if="{{error}}" class="link" bindtap="retry" hover-class="pressed">重新加载</button>
+  </view>
+  <block wx:else>
+    <view class="hero">
+      <view class="intro">
+        <view class="status {{info.drawn ? 'done' : ''}}"><view class="dot"></view>{{info.drawn ? '已开奖' : '报名中'}}</view>
+        <view class="title {{info.title.length > 10 ? 'long' : ''}}">{{info.title}}</view>
+        <view class="subtitle">{{info.drawn ? info.drawnTime + ' 开奖' : info.members.length + ' 人参与 · 发起人手动开奖'}}</view>
+      </view>
+      <image class="hero-art" src="/assets/hero.png" mode="aspectFit" />
+    </view>
+
+    <view class="card ticket">
+      <view class="row ticket-title"><text class="heading grow">{{info.drawn ? '开奖结果' : '本期奖品'}}</text><text class="muted count-label">共 {{info.total}} 份</text></view>
+      <view class="perforation"></view>
+      <view wx:if="{{info.drawn && info.mine}}" class="my-result">{{info.message}}</view>
+      <view class="slot" wx:for="{{info.prizes}}" wx:key="id">
+        <view class="row">
+          <image class="thumb" src="/assets/{{item.icon}}.png" />
+          <view class="grow">
+            <view class="prize-name">{{item.name}}<text class="times"> × {{item.count}}</text></view>
+            <view class="tag {{item.type}}">{{item.kind}}</view>
+          </view>
+          <block wx:if="{{item.type === 'gift' && !info.drawn}}">
+            <button wx:if="{{info.owner}}" class="pick" bindtap="choose" data-id="{{item.id}}" hover-class="pressed"><text class="clamp">{{item.recipient || '选收礼人'}}</text><view class="arrow"></view></button>
+            <text wx:else class="small muted">开奖时公布</text>
+          </block>
+        </view>
+        <view wx:if="{{info.drawn}}" class="winners">
+          <view class="winner {{winner.mine ? 'mine' : ''}}" wx:for="{{item.winners}}" wx:for-item="winner" wx:key="id">
+            <image class="mini" src="/assets/friend{{winner.face}}.png" />
+            <text class="nickname">{{winner.nickname}}{{winner.mine ? '（我）' : ''}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <view class="heading grow">参与名单<text class="size">{{info.members.length}}</text></view>
+        <button wx:if="{{info.members.length}}" class="link muted" bindtap="showMembers" hover-class="pressed">查看全部<view class="arrow"></view></button>
+      </view>
+      <view wx:if="{{info.members.length}}" class="portraits">
+        <view wx:for="{{info.preview}}" wx:key="id" class="person">
+          <image class="avatar" src="/assets/friend{{item.face}}.png" />
+          <view class="clamp">{{item.mine ? '我' : item.nickname}}</view>
+        </view>
+      </view>
+      <view wx:else class="empty">还没有人报名，快邀请群友吧</view>
+      <view wx:if="{{info.mine}}" class="joined">我的报名号 {{info.mine.number}} · {{info.mine.nickname}}</view>
+      <button wx:elif="{{info.owner && !info.drawn}}" class="self link" bindtap="openJoin" hover-class="pressed">＋ 我也报名</button>
+    </view>
+
+    <view class="rules">
+      <view class="rule-title">活动规则</view>
+      <view wx:if="{{info.gifts}}">指定赠送由发起人从报名名单中选人，开奖时公布。</view>
+      <view wx:if="{{info.total > info.gifts}}">{{info.gifts ? '随机奖从未获赠的报名者中抽取。' : '随机奖从所有报名者中抽取。'}}每人最多一份。</view>
+      <view wx:else>本场只有指定赠送，每人最多一份。</view>
+      <view>持卡片者可报名或查看名单，奖品由发起人发放。</view>
+    </view>
+    <button class="link to-home" bindtap="home" hover-class="pressed">回到首页</button>
+    <view class="dock">
+      <button class="secondary share" open-type="share" hover-class="pressed"><image src="/assets/share.png" />{{info.drawn ? '分享结果' : '邀请群友'}}</button>
+      <button wx:if="{{info.drawn}}" class="primary grow" bindtap="home" hover-class="pressed">我也发起</button>
+      <button wx:elif="{{info.owner}}" class="primary grow" bindtap="confirm" loading="{{busy === 'draw'}}" disabled="{{!!busy}}" hover-class="pressed">{{busy === 'draw' ? '开奖中' : '立即开奖'}}</button>
+      <button wx:elif="{{!info.mine}}" class="primary grow" bindtap="openJoin" hover-class="pressed">报名参与</button>
+      <view wx:else class="waiting grow">已报名，等待开奖</view>
+    </view>
+  </block>
+
+  <view wx:if="{{sheet}}" class="veil" bindtap="close"></view>
+  <view wx:if="{{sheet}}" class="sheet">
+    <view class="row">
+      <view class="heading grow">{{sheet === 'join' ? '报名参与' : (sheet === 'assign' ? '选择收礼人' : '参与名单')}}</view>
+      <button class="close" bindtap="close" hover-class="pressed" disabled="{{!!busy}}" aria-label="关闭">×</button>
+    </view>
+    <block wx:if="{{sheet === 'join'}}">
+      <input class="field" aria-label="群昵称" placeholder="{{focus === 'name' ? '' : '输入你的群昵称'}}" value="{{nickname}}" maxlength="12" bindfocus="focusField" bindblur="blurField" data-field="name" bindinput="inputName" bindconfirm="join" />
+      <view class="small muted caution">群昵称和报名序号会显示在活动名单中。每个微信账号只能报名一次。</view>
+      <button class="primary wide" loading="{{busy === 'join'}}" disabled="{{!!busy}}" bindtap="join" hover-class="pressed">确认报名</button>
+    </block>
+    <block wx:else>
+      <view wx:if="{{selecting}}" class="small caution">「{{selecting.name}}」开奖前只有你能看到选择。请核对群昵称和报名号，再次点选可取消。</view>
+      <input class="field search" placeholder="{{focus === 'search' ? '' : '搜索昵称或报名号'}}" aria-label="搜索名单" value="{{keyword}}" bindfocus="focusField" bindblur="blurField" data-field="search" bindinput="search" />
+      <scroll-view class="roster" scroll-y="{{true}}">
+        <view class="empty" wx:if="{{!matches.length}}">没有找到这位群友</view>
+        <view class="row candidate" wx:for="{{matches}}" wx:key="id">
+          <image class="face" src="/assets/friend{{item.face}}.png" />
+          <text class="grow nickname">{{item.nickname}}{{item.mine ? '（我）' : ''}}</text>
+          <text class="small muted">{{item.taken ? '已获赠' : item.number + ' 号'}}</text>
+          <block wx:if="{{selecting}}">
+            <view class="radio {{picked === item.id ? 'checked' : ''}}">{{picked === item.id ? '✓' : ''}}</view>
+            <button class="select-hit" data-id="{{item.id}}" aria-label="选择 {{item.nickname}}" disabled="{{item.taken || !!busy}}" bindtap="pick" hover-class="highlight"></button>
+          </block>
+        </view>
+      </scroll-view>
+      <button wx:if="{{selecting}}" class="primary wide" hover-class="pressed" loading="{{busy === 'assign'}}" disabled="{{!!busy || picked === selecting.memberId}}" bindtap="save">{{picked || !selecting.memberId ? '保存选择' : '取消指定'}}</button>
+    </block>
+  </view>
+</view>

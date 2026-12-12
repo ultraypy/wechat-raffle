@@ -1,0 +1,14 @@
+{
+  "name": "goodluck-preview-tools",
+  "private": true,
+  "scripts": {
+    "art": "node artwork.cjs",
+    "build": "node build-preview.cjs",
+    "test": "node build-preview.cjs && node test-preview.cjs"
+  },
+  "devDependencies": {
+    "htmlparser2": "8.0.2",
+    "sharp": "0.35.3",
+    "playwright": "1.62.0"
+  }
+}

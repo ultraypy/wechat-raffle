@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/home/index", "pages/create/index", "pages/event/index"],
+  "window": {
+    "navigationBarBackgroundColor": "#ffe6cb",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "好运开箱",
+    "backgroundColor": "#fff8f0",
+    "backgroundTextStyle": "dark"
+  },
+  "sitemapLocation": "sitemap.json"
+}

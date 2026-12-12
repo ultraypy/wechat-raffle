@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>好运开箱 · 本地演示</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f5ef;color:#40291c;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body,main{min-height:100dvh}
+main{display:flex;align-items:center;justify-content:center;gap:clamp(48px,7vw,120px);padding:24px;background:radial-gradient(ellipse at 48% 40%,#fffdf7 0,#f8f1e9 73%)}
+button,select{font:inherit;cursor:pointer;color:inherit;background:none;border:0;transition:opacity 120ms,transform 120ms}
+button:hover{opacity:.8}
+button:active{transform:scale(.975)}
+button:focus-visible,select:focus-visible{outline:2px solid #d24624;outline-offset:2px}
+.device{width:394px;height:min(870px,calc(100dvh - 48px));max-width:100%;background:#ffe6cb;position:relative;overflow:hidden;box-shadow:0 0 0 1px #eadac9,0 22px 58px #7042181c;border:7px solid #fff;border-radius:40px;display:flex;flex-direction:column}
+.nav{display:flex;align-items:center;justify-content:center;position:relative;padding-top:6px;height:52px;flex:none;font-weight:650;letter-spacing:.04em;font-size:16px}
+#back{position:absolute;left:11px;display:flex;align-items:center;justify-content:center;border-radius:50%;width:33px;height:33px;background:#fff9f099;border:1px solid #5a30141a}
+#back[hidden]{display:none}
+#back:before{content:"";width:9px;height:9px;border-top:2px solid;border-left:2px solid;transform:rotate(-45deg);margin-left:4px}
+#container{position:relative;min-height:0;flex:1;transform:translateZ(0)}
+aside{width:256px}
+h1{font-size:32px;margin:0;font-weight:800;letter-spacing:.02em}
+aside p{margin:8px 0 28px;font-size:14px;color:#8a705e}
+label{font-weight:600;font-size:14px}
+select{width:100%;background:white;border:1px solid #e8d9ca;border-radius:13px;padding:11px 12px;font-weight:500}
+.controls{display:grid;gap:10px}
+.links{display:flex;gap:22px;align-items:center;margin-top:22px}
+.links button{padding:0;color:#b94125;font-weight:550;font-size:14px}
+small{display:block;color:#907969;border-top:1px solid #e8d8cd;margin-top:30px;padding-top:18px;line-height:1.7;font-size:13px}
+#toast{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);max-width:85%;width:max-content;z-index:50;color:#fff;background:#39271eee;text-align:center;padding:11px 18px;border-radius:15px;font-size:14px;pointer-events:none}
+#toast:empty{display:none}
+dialog{border:none;border-radius:24px;width:min(320px,92%);padding:24px;color:inherit}
+dialog h3{margin:0 0 14px;font-size:18px}
+dialog p{color:#826756;font-size:14px;line-height:1.7}
+dialog::backdrop{background:#2e170642}
+dialog .actions{display:flex;gap:10px;padding-top:10px}
+dialog button{flex:1;padding:10px 8px;border-radius:20px;background:#fff2e8;font-size:14px}
+#yes{background:#ed4727;color:white}
+@media(max-width:760px){
+ main{height:100dvh;padding:0;gap:0;flex-direction:column-reverse;justify-content:flex-end;min-height:0}
+ aside{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fffaf4;padding:7px 12px}
+ .device{flex:1;width:min(100%,460px);min-height:0;border:0;box-shadow:none;border-radius:0}
+ .nav{height:43px;padding-top:2px}
+ h1,aside p,small,label{display:none}
+ .controls{max-width:50%;gap:0;flex:1}
+ select{padding:6px;font-size:13px}
+ .links{margin:0;gap:16px}
+ .links button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="device">
+    <header class="nav"><button id="back" aria-label="返回首页"></button><span id="navTitle"></span></header>
+    <div id="container"></div>
+    <div id="toast" role="status"></div>
+  </section>
+  <aside>
+    <h1>好运开箱</h1>
+    <p>微信群抽奖小程序 · 本地演示</p>
+    <div class="controls"><label for="role">切换预览身份</label><select id="role" aria-label="演示身份"></select></div>
+    <div class="links"><button id="sample">重置示例</button><button id="new">发起抽奖</button></div>
+    <small>选择「选收礼人」分配赠礼，再切换为群友，查看开奖前后的区别。<br><br>演示数据仅保存在当前页面。刷新后恢复示例，不会发送到微信。</small>
+  </aside>
+</main>
+<dialog id="modal"><h3></h3><p></p><div class="actions"><button id="no"></button><button id="yes"></button></div></dialog>
+<script>
+/*PROGRAM*/
+</script>
+</body></html>

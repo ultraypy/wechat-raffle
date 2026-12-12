@@ -1,0 +1,10 @@
+.create-screen {padding-top: 24rpx;}
+.switch {background: #f8f4f0; padding: 7rpx; border-radius: 24rpx; margin-top: 20rpx;}
+.option {font-size: 27rpx; height: 68rpx; flex: 1; color: #77675d; border-radius: 18rpx;}
+.option.selected {background: white; color: #d83e23; font-weight: 600; box-shadow: 0 3rpx 10rpx #53291510;}
+.amount, .note {margin-top: 28rpx;}
+.count {background: #fff0e5; color: #c23f22; width: 72rpx; height: 68rpx; font-weight: 600; font-size: 36rpx; border-radius: 20rpx;}
+.num {width: 92rpx; font-weight: 600; text-align: center;}
+.add {width: 100%; height: 94rpx; font-size: 29rpx; font-weight: 600; color: #cb4525; background: #fff3e7; border: 2rpx dashed #ffa88d; border-radius: 28rpx;}
+.publish {width: 420rpx;}
+.note {color: #82685c;}

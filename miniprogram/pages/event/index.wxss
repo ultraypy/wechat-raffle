@@ -1,0 +1,63 @@
+.status {
+  display: inline-flex; align-items: center; padding: 6rpx 19rpx; margin-bottom: 14rpx;
+  color: #ae3919; font-size: 23rpx; line-height: 34rpx; font-weight: 600;
+  background: #ffffffb8; border-radius: 32rpx;
+}
+.dot {width: 12rpx; height: 12rpx; margin-right: 10rpx; background: #ff532a; border-radius: 50%;}
+.done {color: #27705b;}
+.done .dot {background: #329679;}
+.ticket {padding-bottom: 12rpx; overflow: hidden;}
+.count-label {font-size: 26rpx;}
+.perforation {position: relative; height: 0; margin: 28rpx 0 0; border-top: 3rpx dashed #f5e7db;}
+.perforation::before, .perforation::after {content: ""; position: absolute; top: -19rpx; width: 36rpx; height: 36rpx; border-radius: 50%; background: #fff2e2;}
+.perforation::before {left: -52rpx;}
+.perforation::after {right: -52rpx;}
+.slot {padding: 30rpx 0; border-bottom: 1rpx solid #f5eee9;}
+.slot:last-child {border-bottom: 0;}
+.prize-name {font-size: 30rpx; line-height: 42rpx; font-weight: 600; word-break: break-all; padding-right: 12rpx;}
+.times {color: #917669; font-size: 26rpx; font-weight: 500; white-space: nowrap;}
+.tag {display: inline-block; padding: 4rpx 14rpx; margin-top: 10rpx; font-size: 22rpx; font-weight: 500; line-height: 32rpx; border-radius: 10rpx;}
+.random {background: #e3f6ef; color: #19765b;}
+.gift {background: #ffede3; color: #bd4321;}
+.pick {font-size: 25rpx; color: #d64221; padding: 0 0 0 12rpx; height: 72rpx; max-width: 202rpx; font-weight: 600;}
+.pick .clamp {max-width: 148rpx;}
+.my-result, .joined {background: #fff3e8; color: #bb4522; border-radius: 18rpx; text-align: center; margin-top: 26rpx; padding: 16rpx; font-size: 26rpx; word-break: break-all;}
+.winners {display: flex; align-items: center; flex-wrap: wrap; padding-top: 8rpx;}
+.winner {font-size: 26rpx; padding: 8rpx 20rpx 8rpx 8rpx; border-radius: 36rpx; background: #faf5f0; display: flex; align-items: center; margin: 14rpx 12rpx 0 0; max-width: 100%;}
+.mine {background: #ffeadc; color: #b93b18;}
+.mini {width: 46rpx; height: 46rpx; margin-right: 12rpx;}
+.size {font-size: 29rpx; color: #a58b7e; margin-left: 14rpx; font-weight: 500;}
+.portraits {display: flex; margin: 28rpx -12rpx 0;}
+.person {width: 16.6666%; text-align: center; padding: 0 5rpx; color: #725849; font-size: 23rpx;}
+.avatar {width: 78rpx; height: 78rpx; margin: 0 auto 12rpx;}
+.self {width: 100%; margin-top: 22rpx; height: 70rpx; background: #fff7f0; font-weight: 500;}
+.rule-title {font-size: 27rpx; font-weight: 600; margin-bottom: 7rpx; color: #715144;}
+.to-home {width: 240rpx; margin: 22rpx auto 0; padding: 0 25rpx;}
+.share {width: 278rpx; margin-right: 22rpx;}
+.share image {width: 38rpx; height: 38rpx; margin-right: 12rpx;}
+.waiting {font-size: 28rpx; text-align: center; color: #24765b; font-weight: 500;}
+.veil {position: fixed; z-index: 8; top: 0; right: 0; left: 0; bottom: 0; background: rgba(41, 25, 13, .34);}
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;
+  border-radius: 44rpx 44rpx 0 0; background: #fff;
+  padding: 38rpx 38rpx calc(32rpx + env(safe-area-inset-bottom));
+  max-height: 90vh; overflow-y: auto;
+}
+.close {width: 62rpx; height: 62rpx; color: #71594f; border-radius: 50%; background: #faf5ef; font-size: 40rpx;}
+.caution {margin: 20rpx 0 26rpx; color: #896c5b; word-break: break-all;}
+.wide {width: 100%; margin-top: 24rpx;}
+.search {height: 80rpx;}
+.roster {height: 40vh; margin-top: 14rpx;}
+.candidate {position: relative; padding: 18rpx 0; min-height: 100rpx; border-bottom: 1rpx solid #f6f0eb;}
+.face {width: 64rpx; height: 64rpx; margin-right: 22rpx;}
+.nickname {word-break: break-all;}
+.radio {margin-left: 22rpx; width: 40rpx; height: 40rpx; border-radius: 50%; border: 2rpx solid #d6c3b5; text-align: center; line-height: 36rpx;}
+.checked {color: white; border-color: #f24628; background: #f24628;}
+.select-hit {position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 14rpx;}
+.select-hit[disabled] {background: #ffffff66;}
+.select-hit.highlight {background: #ffedd955;}
+@media (max-width: 350px) {
+  .tag, .person, .small, .rules {font-size: 26rpx;}
+  .pick, .link.muted {font-size: 27rpx;}
+  .subtitle {font-size: 26rpx;}
+}

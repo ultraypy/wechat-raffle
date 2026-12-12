@@ -1,0 +1,32 @@
+<view class="screen padded create-screen">
+  <view class="card">
+    <view class="row">
+      <text class="heading grow">活动名称</text><text class="muted small">{{title.length}} / 24</text>
+    </view>
+    <input class="field" aria-label="活动名称" placeholder="{{focus === 'title' ? '' : '例如，周五下午茶'}}" value="{{title}}" maxlength="24" data-field="title" bindfocus="focusField" bindblur="blurField" bindinput="inputTitle" />
+  </view>
+  <view class="card" id="prize{{item.key}}" wx:for="{{prizes}}" wx:key="key">
+    <view class="row">
+      <text class="heading grow">奖品 {{index + 1}}</text>
+      <button wx:if="{{prizes.length > 1}}" class="link muted" data-index="{{index}}" bindtap="remove" hover-class="pressed">删除</button>
+    </view>
+    <input class="field" aria-label="奖品 {{index + 1}} 名称" value="{{item.name}}" maxlength="20" data-index="{{index}}" data-field="p{{item.key}}" placeholder="{{focus === 'p' + item.key ? '' : '填写奖品名称，如咖啡兑换券'}}" bindfocus="focusField" bindblur="blurField" bindinput="inputPrize" />
+    <view class="switch row">
+      <button hover-class="pressed" class="option {{item.type === 'random' ? 'selected' : ''}}" data-index="{{index}}" data-type="random" bindtap="change">随机抽取</button>
+      <button hover-class="pressed" class="option {{item.type === 'gift' ? 'selected' : ''}}" data-index="{{index}}" data-type="gift" bindtap="change">指定赠送</button>
+    </view>
+    <view class="row amount" wx:if="{{item.type === 'random'}}">
+      <text class="grow">奖品份数</text>
+      <button class="count" aria-label="减少一份" hover-class="pressed" data-index="{{index}}" data-step="-1" bindtap="change" disabled="{{item.count === 1}}">−</button>
+      <text class="num">{{item.count}}</text>
+      <button class="count" aria-label="增加一份" hover-class="pressed" data-index="{{index}}" data-step="1" bindtap="change" disabled="{{item.count === 50}}">＋</button>
+    </view>
+    <view wx:else class="small note">每项指定赠送 1 份。发布后从报名名单里选人，开奖时公布姓名。</view>
+  </view>
+  <button id="add" wx:if="{{prizes.length < 10}}" class="add" hover-class="pressed" bindtap="add">＋ 添加奖品</button>
+  <view class="rules small">发布后，所有人都能看到奖品、份数和发放方式，以上信息不可修改。每人限领一份，参与人数须达到奖品总份数。</view>
+  <view class="dock">
+    <view class="grow"><view class="strong">共 {{total}} 份</view><view class="small muted">随机 {{total - gifts}} · 指定 {{gifts}}</view></view>
+    <button class="primary publish" hover-class="pressed" loading="{{busy}}" disabled="{{busy}}" bindtap="create">{{busy ? '发布中' : '发布活动'}}</button>
+  </view>
+</view>
